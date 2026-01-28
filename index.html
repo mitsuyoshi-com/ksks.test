@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高宮くすくすの丘保育園｜保育士採用</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #7BA67E;
+            --soft-green: #F1F8F2;
+            --accent-blue: #A5C8D4;
+            --warm-cream: #FDFBF7;
+            --text-main: #4A4A4A;
+            --text-sub: #787878;
+            --bg-white: #FFFFFF;
+            --line-color: #06C755;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-white);
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            word-break: break-all;
+        }
+
+        /* Utility */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section-padding {
+            padding: 80px 0;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 4px;
+            backdrop-filter: blur(4px);
+            width: 85%;
+            max-width: 640px;
+        }
+        .hero-main-copy {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        .hero-sub-copy {
+            font-size: 1rem;
+            color: var(--text-sub);
+            font-weight: 300;
+        }
+
+        /* Story Section */
+        .story {
+            background-color: var(--warm-cream);
+            text-align: center;
+        }
+        .story-title {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            color: var(--primary-green);
+        }
+        .story-text {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1rem;
+            font-weight: 300;
+            text-align: left;
+            padding: 0 10px;
+        }
+        .story-text p {
+            margin-bottom: 2rem;
+        }
+
+        /* Concept Details */
+        .concept-details {
+            background-color: var(--bg-white);
+            padding-bottom: 80px;
+        }
+        .concept-card {
+            background: var(--soft-green);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .concept-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-green);
+            padding-left: 15px;
+        }
+        .concept-card p {
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+        }
+
+        /* Daily Life Section */
+        .daily-life {
+            background-color: var(--warm-cream);
+        }
+        .section-label {
+            display: block;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            letter-spacing: 0.2em;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            font-weight: 500;
+        }
+        .daily-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .daily-item img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .daily-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            padding: 0 5px;
+        }
+
+        /* Working Policy Section */
+        .working-policy {
+            background-color: var(--bg-white);
+        }
+        .policy-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .policy-item {
+            border: 1px solid var(--soft-green);
+            padding: 25px;
+            border-radius: 15px;
+        }
+        .policy-item h3 {
+            color: var(--primary-green);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Recruitment Table Section */
+        .recruit-info {
+            background-color: var(--warm-cream);
+        }
+        .recruit-table-wrapper {
+            margin-bottom: 60px;
+            overflow-x: auto;
+        }
+        .recruit-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 600px;
+        }
+        .recruit-table th, .recruit-table td {
+            border: 1px solid #E0E0E0;
+            padding: 15px;
+            text-align: left;
+        }
+        .recruit-table th {
+            background-color: var(--soft-green);
+            color: var(--primary-green);
+            width: 30%;
+        }
+        .recruit-table td {
+            background-color: #fff;
+            white-space: pre-wrap;
+        }
+        .job-title {
+            font-size: 1.3rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            display: inline-block;
+            border-bottom: 2px solid var(--primary-green);
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: var(--bg-white);
+            padding-bottom: 120px;
+            text-align: center;
+        }
+        .cta-box {
+            border: 1px solid #E0E0E0;
+            padding: 40px 20px;
+            border-radius: 20px;
+            background-color: #fff;
+        }
+        .cta-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+        .cta-merit {
+            text-align: left;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            max-width: 340px;
+            padding: 18px 0;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 15px;
+            transition: opacity 0.3s;
+        }
+        .btn-line {
+            background-color: var(--line-color);
+            color: #fff;
+        }
+        .btn-tour {
+            background-color: var(--primary-green);
+            color: #fff;
+        }
+        .cta-note {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-top: 10px;
+        }
+
+        /* Floating LINE Button */
+        .floating-line {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background-color: var(--line-color);
+            color: #fff;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+        .floating-line:hover {
+            transform: scale(1.05);
+        }
+        .floating-line span {
+            font-size: 0.7rem;
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8f8f8;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        /* Responsive PC */
+        @media (min-width: 768px) {
+            .hero-main-copy { font-size: 2.2rem; }
+            .daily-grid { grid-template-columns: repeat(3, 1fr); }
+            .policy-grid { grid-template-columns: repeat(3, 1fr); }
+            .section-title { font-size: 1.8rem; }
+            .btn { margin: 0 10px; }
+            .floating-line {
+                width: 90px;
+                height: 90px;
+                bottom: 30px;
+                right: 30px;
+            }
+            .floating-line span { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 追従型LINEボタン -->
+    <a href="https://lin.ee/lQ9PgaW" class="floating-line" target="_blank">
+        <span>LINEで<br>相談</span>
+    </a>
+
+    <!-- 1. Heroセクション -->
+    <header class="hero">
+        <img src="./1.jpg" alt="高宮くすくすの丘保育園 外観" class="hero-img">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-main-copy">目に見えない根っこを<br>大切にする保育園</h1>
+            <p class="hero-sub-copy">大きく育つための土台を、毎日の保育で</p>
+        </div>
+    </header>
+
+    <!-- 2. 園の考え方（Story） -->
+    <section class="story section-padding">
+        <div class="container fade-in">
+            <h2 class="story-title">クスの木が教えてくれること</h2>
+            <div class="story-text">
+                <p>
+                    私たちの園庭には、大きなクスの木があります。<br>
+                    見上げるほど大きな枝葉を支えているのは、<br>
+                    地中深くにしっかりと張り巡らされた、強い「根っこ」です。
+                </p>
+                <p>
+                    子どもたちの成長も、これと同じだと私たちは考えます。<br>
+                    目に見える成果や、華やかな行事よりも、<br>
+                    日々の生活の中で静かに育つ“根っこ”を大切にしたい。
+                </p>
+                <p>
+                    保育士の仕事は、その根っこを育てる土壌になること。<br>
+                    派手ではないけれど、とても尊く、確かな仕事です。<br>
+                    私たちは、そんな目立たなくても大切な役割を担う<br>
+                    あなたという存在を、何よりも大切にしたいと思っています。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- こんなところ（コンセプト詳細） -->
+    <section class="concept-details">
+        <div class="container fade-in">
+            <span class="section-label">OUR VALUES</span>
+            <h2 class="section-title">すべての子どもたちに、<br>温かな、心地よい育ちの場を。</h2>
+            
+            <div class="concept-card">
+                <h3>≪基本的信頼感の築き≫</h3>
+                <p>3歳未満児は、誰からも愛されているという大人との信頼関係を築けるように、緩やかな担当制の中で、家庭的で安心できる保育を行う。
+3歳以上児は、3歳未満児で培った大人との信頼感をもとに、友達やその他の人との信頼関係を育み、自分で考え、自分で判断し、自分で問題解決できる力を育て、主体的に活動できる保育を行う。</p>
+            </div>
+            
+            <div class="concept-card">
+                <h3>≪基本的生活習慣の自立≫</h3>
+                <p>一つ一つの育児行為を丁寧に行い、こどもが自分でしたいという気持ちを持つまで関わりを深め、食事・睡眠・排泄・清潔などの基本的生活習慣の自立の完成を目指す。</p>
+            </div>
+            
+            <div class="concept-card">
+                <h3>≪縦割り保育・自主性≫</h3>
+                <p>異年齢のこどもとの関わりの中で、年長者を敬う気持ちや年少者を思いやる気持ちを育み、共に育ち合う喜びや人と関わる力を育む。
+また、魅力的で発達に応じた適切な環境を設定し、こどもの知的好奇心を育み自主性や考える力を養い、自発的に活動できる力を養う。</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px; color: var(--primary-green);">
+                <p style="font-weight: 700; font-size: 1.2rem; margin-bottom: 15px;">「明るく やさしく いきいきと」</p>
+                <p style="font-size: 0.9rem; line-height: 2;">
+                    ◇ 明るく　笑顔であいさつができるこども<br>
+                    ◇ やさしく　感謝と他者をおもいやるきもちをもつこども<br>
+                    ◇ いきいきと　自分を表現し自発的に活動できるこども
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 日々の保育の様子 -->
+    <section class="daily-life section-padding">
+        <div class="container">
+            <span class="section-label">DAILY LIFE</span>
+            <h2 class="section-title">特別なことはしていない。<br>でも大切なことをしている。</h2>
+            <div class="daily-grid">
+                <div class="daily-item fade-in">
+                    <img src="./4.jpg" alt="子どもたちが遊んでいる様子">
+                    <p class="daily-desc">急がせない。子ども自身の「やってみたい」が動き出すのを、静かに待ちます。</p>
+                </div>
+                <div class="daily-item fade-in">
+                    <img src="./2.jpg" alt="園内観1">
+                    <p class="daily-desc">落ち着いた空間で、一人ひとりの心の温度に寄り添う時間を積み重ねます。</p>
+                </div>
+                <div class="daily-item fade-in">
+                    <img src="./3.jpg" alt="園内観2">
+                    <p class="daily-desc">日々の何気ない対話の中にこそ、子どもたちが自分を信じる種が隠れています。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. メッセージ -->
+    <section class="working-policy section-padding">
+        <div class="container fade-in">
+            <span class="section-label">MESSAGE</span>
+            <h2 class="section-title">あなたの心が、だれかの支えになる</h2>
+            <div class="policy-grid">
+                <div class="policy-item">
+                    <h3>残業は基本的にありません</h3>
+                    <p>基本的に残業はありません。ただ、大きな行事の前には決められた時間残業の発生することはあります。</p>
+                </div>
+                <div class="policy-item">
+                    <h3>有給と休みは希望可能</h3>
+                    <p>休みや有給は事前申請いただければ、比較的取りやすい環境です。有休を使って旅行にも出かけられる方もいます。</p>
+                </div>
+                <div class="policy-item">
+                    <h3>複数担任からスタート♩</h3>
+                    <p>1年目から1人で担任を受けもつことはありません。複数担任からスタートしますのでご安心ください！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 採用情報詳細 -->
+    <section class="recruit-info section-padding">
+        <div class="container fade-in">
+            <span class="section-label">RECRUIT INFO</span>
+            <h2 class="section-title">採用情報</h2>
+
+            <h3 class="job-title">常勤職員（保育士）</h3>
+            <div class="recruit-table-wrapper">
+                <table class="recruit-table">
+                    <tr><th>給与</th><td>220,600円～270,000円 (※資格手当含む。)</td></tr>
+                    <tr><th>諸手当</th><td>通勤手当(実費支給)、リーダー手当、家賃補助、奨学金手当、処遇改善手当
+★勤続10年ごとに特別休暇及び特別手当支給</td></tr>
+                    <tr><th>勤務地</th><td>高宮くすくすの丘保育園（福岡市南区高宮4丁目19番地35号）
+西鉄高宮駅から徒歩13分</td></tr>
+                    <tr><th>勤務時間</th><td>7:00～20:00の間の8時間程度（シフト制）</td></tr>
+                    <tr><th>昇給・賞与</th><td>昇給:年1回、賞与:年2回支給</td></tr>
+                    <tr><th>休日休暇</th><td>日 祝日、週休二日制、年末年始</td></tr>
+                    <tr><th>応募資格</th><td>保育士（年齢不問）</td></tr>
+                    <tr><th>仕事内容</th><td>＊０〜５才児の保育（担当となった年齢のクラスに入ります）
+＊定員１１０名
+＊保育業務全般に加え、日々の保育等に必要な環境作り
+【明るく・やさしく・いきいきと】という保育目標を持ち、言葉は投げるのではなく手わたすように、子ども達に寄り添い家庭的であたたかな雰囲気を大切にしています。</td></tr>
+                    <tr><th>福利厚生</th><td>健康保険、厚生年金保険、雇用保険、労災保険、退職金制度、育児休業あり、マイカー通勤可</td></tr>
+                </table>
+            </div>
+
+            <h3 class="job-title">調理員（常勤職員）</h3>
+            <div class="recruit-table-wrapper">
+                <table class="recruit-table">
+                    <tr><th>給与</th><td>202,500円～210,500円</td></tr>
+                    <tr><th>諸手当</th><td>通勤手当実費支給(上限あり)、家賃補助（世帯主の方）</td></tr>
+                    <tr><th>勤務地</th><td>高宮くすくすの木保育園（福岡市南区高宮4丁目19番地35号）
+西鉄高宮駅から徒歩15分</td></tr>
+                    <tr><th>勤務時間</th><td>8:30〜17:30 又は7:15～18:00の間の8時間程度（シフト制）</td></tr>
+                    <tr><th>昇給・賞与</th><td>昇給:年1回、賞与:年2回支給</td></tr>
+                    <tr><th>休日休暇</th><td>日祝(土曜は園により月1-2回程度出勤の場合あり、シフトにより8週14休)
+夏季休暇、年末年始、慶弔休暇、有給休暇、産休・育休、介護休暇、アニバーサリー休暇</td></tr>
+                    <tr><th>応募資格</th><td>調理員（年齢不問）</td></tr>
+                    <tr><th>仕事内容</th><td>保育園給食調理
+＊園児（０〜５才）１１０名
+＊職員約２０名
+＊基本３〜４名で調理しています。</td></tr>
+                    <tr><th>福利厚生</th><td>健康保険、厚生年金保険、雇用保険、労災保険、退職金制度、育児休業あり、マイカー通勤可</td></tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CTA -->
+    <section class="cta section-padding">
+        <div class="container fade-in">
+            <div class="cta-box">
+                <span class="section-label">CONTACT</span>
+                <h2 class="cta-title">園選び、迷っていませんか？</h2>
+                <div class="cta-merit">
+                    <p>当園では、LINEで先生に直接質問できるサービスをご用意しています。<br>保育に関すること、就活で大切なこと、何でもお気軽にご相談ください。</p>
+                    <p style="margin-top: 15px;">メリット1： 疑問点をその場で解消</p>
+                    <p>メリット2： 園の雰囲気をリアルタイムで感じられる</p>
+                    <p>メリット3： 先生に直接相談できる安心感</p>
+                </div>
+                <div>
+                    <a href="https://lin.ee/lQ9PgaW" class="btn btn-line" target="_blank">LINEで「友達追加」をする</a>
+                    <a href="https://lin.ee/lQ9PgaW" class="btn btn-tour" target="_blank">まずは見学について聞く</a>
+                </div>
+                <p class="cta-note">※興味がある方、ブランクがあって不安な方、応募前の見学も随時受け付けております。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>高宮くすくすの丘保育園</strong></p>
+            <p>福岡市南区高宮4丁目19番地35号</p>
+            <p style="margin-top: 20px; font-size: 0.75rem;">&copy; Takamiya Kusukusu no Oka Nursery School.</p>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
